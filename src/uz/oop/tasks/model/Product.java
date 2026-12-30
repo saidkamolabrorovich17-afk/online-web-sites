@@ -16,11 +16,19 @@ public class Product {
         if (name == null || name.isBlank()){
             throw new RuntimeException("Maxsulot nomi bo'sh bolmasligi kerak");
         }
+
+        if (price <= 0){
+            throw new RuntimeException("Maxsulot narxi O dan katta bolishi shart");
+        }
+
+        if (stock <= 0){
+            throw new RuntimeException("Maxsulot miqdori 0 dan katta bolishi kerak");
+        }
         setName(name);
         this.id = ++counter;
-        this.price = price;
+        setPrice(price);
         this.productUnit = productUnit;
-        this.stock = stock;
+        setStock(stock);
     }
 
     public String getName() {
